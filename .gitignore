@@ -36,3 +36,8 @@ backend/data/
 
 # Local Netlify folder
 .netlify
+
+# Android signing secrets
+*.jks
+*.keystore
+android/keystore.properties

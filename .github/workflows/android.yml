@@ -1,0 +1,75 @@
+name: Android APK
+
+on:
+  push:
+    branches: [ main ]
+    paths:
+      - 'android/**'
+      - '.github/workflows/android.yml'
+  workflow_dispatch:
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Set up JDK 21
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '21'
+
+      - name: Set up Gradle
+        uses: gradle/actions/setup-gradle@v4
+        with:
+          gradle-version: '8.7'
+
+      - name: Install Android SDK packages
+        run: |
+          yes | sdkmanager --licenses > /dev/null || true
+          sdkmanager "platforms;android-34" "build-tools;34.0.0" "platform-tools"
+
+      - name: Generate release keystore
+        run: |
+          keytool -genkeypair -v \
+            -keystore "$GITHUB_WORKSPACE/android/sgms-release.jks" \
+            -alias sgms \
+            -keyalg RSA -keysize 2048 -validity 10000 \
+            -storepass sgmsandroid -keypass sgmsandroid \
+            -dname "CN=SGMS, OU=SGMS, O=SGMS, L=Kampala, C=UG"
+          cat > android/keystore.properties <<EOF
+          storeFile=../sgms-release.jks
+          storePassword=sgmsandroid
+          keyAlias=sgms
+          keyPassword=sgmsandroid
+          EOF
+
+      - name: Build release APK
+        run: gradle -p android assembleRelease --no-daemon
+
+      - name: Package APK
+        run: |
+          mkdir -p "$GITHUB_WORKSPACE/artifacts"
+          cp android/app/build/outputs/apk/release/app-release.apk \
+             "$GITHUB_WORKSPACE/artifacts/sgms-android-v1.0.apk"
+          ls -lh "$GITHUB_WORKSPACE/artifacts"
+
+      - name: Upload APK artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: sgms-android-apk
+          path: artifacts/sgms-android-v1.0.apk
+          if-no-files-found: error
+
+      - name: Publish APK to GitHub Release
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          if gh release view android-v1 > /dev/null 2>&1; then
+            gh release upload android-v1 artifacts/sgms-android-v1.0.apk --clobber
+          else
+            gh release create android-v1 artifacts/sgms-android-v1.0.apk \
+              --title "SGMS Android App v1.0" \
+              --notes "Saving Group Management System Android app (WebView shell pointing at https://saving-group-system.netlify.app)."
+          fi

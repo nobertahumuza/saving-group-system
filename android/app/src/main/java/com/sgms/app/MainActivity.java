@@ -8,8 +8,8 @@ import android.webkit.WebViewClient;
 import androidx.appcompat.app.AppCompatActivity;
 
 public class MainActivity extends AppCompatActivity {
-    // Set this to your deployed frontend URL (Vercel) or local dev URL.
-    private static final String APP_URL = "https://YOUR-FRONTEND-URL.example.com";
+    // Live frontend (Netlify). Change this if the site URL changes.
+    private static final String APP_URL = "https://saving-group-system.netlify.app";
 
     @SuppressLint("SetJavaScriptEnabled")
     @Override
