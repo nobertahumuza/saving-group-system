@@ -29,3 +29,7 @@ android/build/
 # Uploads / secrets
 uploads/
 **/application-local.yml
+
+# Local tools
+.tools/
+backend/data/

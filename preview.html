@@ -1,0 +1,256 @@
+﻿<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SGMS - Preview</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=Source+Sans+3:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.6.0/css/all.min.css" />
+  <style>
+    :root{--bg:#f6f8f8;--surface:#fff;--ink:#172425;--muted:#5f7275;--line:#dbe6e7;--brand:#185a61;--brand2:#13474d;--accent:#c9a24d}
+    *{box-sizing:border-box} body{margin:0;font-family:'Source Sans 3',system-ui,sans-serif;background:var(--bg);color:var(--ink)}
+    .font-display{font-family:'DM Serif Display',Georgia,serif}
+    .app{display:flex;min-height:100vh}
+    .sidebar{width:260px;background:var(--surface);border-right:1px solid var(--line);position:sticky;top:0;height:100vh;display:flex;flex-direction:column}
+    .brand{padding:20px;border-bottom:1px solid var(--line);display:flex;gap:12px;align-items:center}
+    .brand-icon{width:42px;height:42px;border-radius:12px;background:var(--brand);color:#fff;display:flex;align-items:center;justify-content:center}
+    .brand h1{margin:0;font-size:20px}.brand p{margin:2px 0 0;font-size:12px;color:var(--muted)}
+    .nav{padding:12px;flex:1}
+    .nav button{width:100%;display:flex;gap:12px;align-items:center;padding:11px 12px;border:0;background:transparent;border-radius:10px;color:#425a5d;font:inherit;font-size:14px;font-weight:600;cursor:pointer;margin-bottom:4px}
+    .nav button:hover{background:#f1f6f6}
+    .nav button.active{background:var(--brand);color:#fff}
+    .nav i{width:18px;text-align:center}
+    .userbox{padding:16px;border-top:1px solid var(--line);font-size:13px}.userbox .muted{color:var(--muted);font-size:12px;margin-top:2px}
+    .main{flex:1;min-width:0}
+    .topbar{position:sticky;top:0;background:rgba(246,248,248,.92);backdrop-filter:blur(6px);border-bottom:1px solid var(--line);padding:14px 24px;display:flex;justify-content:space-between;align-items:center;gap:16px;z-index:5}
+    .topbar .note{color:var(--muted);font-size:14px}
+    .pill{display:inline-flex;align-items:center;gap:8px;padding:8px 12px;border-radius:999px;background:#eef6f6;color:var(--brand);font-size:13px;font-weight:600}
+    .content{padding:24px}
+    .page-title{margin:0 0 4px;font-size:34px}.page-sub{margin:0 0 22px;color:var(--muted)}
+    .grid{display:grid;gap:16px}
+    .stats{grid-template-columns:repeat(4,minmax(0,1fr));margin-bottom:22px}
+    .card{background:var(--surface);border:1px solid var(--line);border-radius:14px}
+    .stat{padding:18px;display:flex;justify-content:space-between;gap:12px}
+    .stat .label{color:var(--muted);font-size:14px}.stat .value{font-size:28px;font-weight:700;margin-top:6px}.stat .sub{font-size:12px;color:var(--muted);margin-top:4px}
+    .stat .icon{width:42px;height:42px;border-radius:10px;background:#eef6f6;color:var(--brand);display:flex;align-items:center;justify-content:center}
+    .two{grid-template-columns:1.4fr 1fr}
+    .panel{padding:20px}.panel h2{margin:0 0 14px;font-size:18px}
+    table{width:100%;border-collapse:collapse;font-size:14px}
+    th,td{padding:10px 10px;text-align:left;border-bottom:1px solid #edf2f2;vertical-align:top}
+    th{color:#567072;font-size:13px;font-weight:700}
+    .badge{display:inline-flex;padding:3px 9px;border-radius:999px;font-size:11px;font-weight:700}
+    .b-green{background:#e8f6ee;color:#1f7a45}.b-amber{background:#fbf3dd;color:#9a6700}.b-blue{background:#e8f1fb;color:#2463a8}.b-red{background:#fdebec;color:#b83d3d}.b-gray{background:#f0f2f2;color:#5f6f71}
+    .toolbar{display:flex;justify-content:space-between;align-items:center;gap:16px;margin-bottom:18px;flex-wrap:wrap}
+    .btn{display:inline-flex;align-items:center;gap:8px;padding:10px 16px;border-radius:10px;border:1px solid var(--line);background:#fff;color:var(--ink);font:inherit;font-weight:600;cursor:pointer}
+    .btn-primary{background:var(--brand);color:#fff;border-color:var(--brand)}
+    .muted{color:var(--muted)}
+    .screen{display:none}.screen.active{display:block}
+    .login-wrap{min-height:100vh;display:flex;align-items:center;justify-content:center;padding:24px;background:#f3f7f7}
+    .login{max-width:980px;width:100%;display:grid;grid-template-columns:1.1fr 1fr;overflow:hidden}
+    .login-left{background:var(--brand2);color:#fff;padding:40px;display:flex;flex-direction:column;justify-content:space-between;min-height:420px}
+    .login-left h2{font-size:42px;line-height:1.1;margin:18px 0 14px}.login-left p{color:rgba(255,255,255,.82);max-width:420px;line-height:1.6}
+    .feature-list{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:28px;font-size:14px;color:rgba(255,255,255,.85)}
+    .feature-list i{color:#f0ddb0;margin-right:8px}
+    .login-right{padding:40px;background:#fff}
+    .field{margin-bottom:14px}.field label{display:block;font-size:14px;font-weight:600;color:#3f575a;margin-bottom:6px}
+    .field input,.field select{width:100%;padding:11px 12px;border:1px solid #d4e2e3;border-radius:10px;font:inherit}
+    .hint{margin-top:16px;padding:12px;border-radius:10px;background:#f6f8f8;font-size:12px;color:var(--muted)}
+    .notice{margin-bottom:16px;padding:14px 16px;border-radius:12px;background:#fff8e6;border:1px solid #f0e2b8;color:#6a560f;font-size:14px}
+    .notice strong{color:#4e3f09}
+    .mono{font-family:Consolas,monospace;font-size:12px}
+    @media (max-width:1000px){.stats{grid-template-columns:repeat(2,minmax(0,1fr))}.two{grid-template-columns:1fr}.login{grid-template-columns:1fr}}
+    @media (max-width:800px){.app{display:block}.sidebar{position:relative;width:100%;height:auto}.topbar{position:relative}}
+    @media (max-width:600px){.stats{grid-template-columns:1fr}.content{padding:16px}.page-title{font-size:28px}}
+  </style>
+</head>
+<body>
+  <div id="loginView" class="login-wrap">
+    <div class="login card">
+      <div class="login-left">
+        <div>
+          <div style="display:flex;gap:12px;align-items:center;">
+            <div class="brand-icon" style="background:rgba(255,255,255,.12);width:48px;height:48px"><i class="fa-solid fa-people-group" style="color:#f0ddb0"></i></div>
+            <div><div class="font-display" style="font-size:28px">SGMS</div><div style="font-size:13px;color:rgba(255,255,255,.75)">Saving Group Management System</div></div>
+          </div>
+          <h2 class="font-display">Manage group savings with clarity and control.</h2>
+          <p>Track member contributions, loans, interest, approvals, and financial records in one secure system.</p>
+        </div>
+        <div class="feature-list">
+          <div><i class="fa-solid fa-shield-halved"></i>Secure access</div>
+          <div><i class="fa-solid fa-receipt"></i>Audit trail</div>
+          <div><i class="fa-solid fa-calculator"></i>Accurate totals</div>
+          <div><i class="fa-solid fa-mobile-screen"></i>Mobile ready</div>
+        </div>
+      </div>
+      <div class="login-right">
+        <div class="notice"><strong>Preview mode:</strong> This is a static UI preview so you can see what the system looks like. The real app runs with the Spring Boot API + React frontend (see instructions below).</div>
+        <h3 style="margin:0 0 4px;font-size:28px">Sign in</h3>
+        <p class="muted" style="margin:0 0 22px">Use your assigned account credentials.</p>
+        <div class="field"><label>Email</label><input type="email" value="admin@sgms.local" /></div>
+        <div class="field"><label>Password</label><input type="password" value="Admin@12345" /></div>
+        <button class="btn btn-primary" style="width:100%;justify-content:center" onclick="showApp()"><i class="fa-solid fa-right-to-bracket"></i>Sign in (open preview)</button>
+        <div class="hint">Default admin (dev): <span class="mono">admin@sgms.local</span> / <span class="mono">Admin@12345</span></div>
+      </div>
+    </div>
+  </div>
+
+  <div id="appView" class="app" style="display:none">
+    <aside class="sidebar">
+      <div class="brand">
+        <div class="brand-icon"><i class="fa-solid fa-people-group"></i></div>
+        <div><h1 class="font-display">SGMS</h1><p>Saving Group System</p></div>
+      </div>
+      <nav class="nav">
+        <button class="active" data-screen="dashboard" onclick="nav('dashboard',this)"><i class="fa-solid fa-chart-line"></i>Dashboard</button>
+        <button data-screen="members" onclick="nav('members',this)"><i class="fa-solid fa-users"></i>Members</button>
+        <button data-screen="savings" onclick="nav('savings',this)"><i class="fa-solid fa-piggy-bank"></i>Savings</button>
+        <button data-screen="loans" onclick="nav('loans',this)"><i class="fa-solid fa-hand-holding-dollar"></i>Loans</button>
+        <button data-screen="notifications" onclick="nav('notifications',this)"><i class="fa-solid fa-bell"></i>Notifications</button>
+        <button data-screen="admin" onclick="nav('admin',this)"><i class="fa-solid fa-user-shield"></i>Users &amp; Roles</button>
+      </nav>
+      <div class="userbox">
+        <div style="font-weight:600">System Administrator</div>
+        <div class="muted">ADMINISTRATOR</div>
+      </div>
+    </aside>
+    <main class="main">
+      <div class="topbar">
+        <div class="note">Professional saving group operations</div>
+        <div style="display:flex;gap:10px;align-items:center">
+          <span class="pill"><i class="fa-solid fa-circle-check"></i>Preview mode</span>
+          <button class="btn" onclick="showLogin()"><i class="fa-solid fa-right-from-bracket"></i>Logout</button>
+        </div>
+      </div>
+      <div class="content">
+        <div class="notice" id="runNotice"><strong>Why "site can't be reached":</strong> No local server is running (Node/Maven/Java/PostgreSQL not installed on this machine). This preview shows the UI. To run the real system: install Node 20+, Java 21, Maven, PostgreSQL, then start backend (<span class="mono">mvn spring-boot:run</span>) and frontend (<span class="mono">npm install && npm run dev</span>). Or deploy via GitHub + Neon + Render + Vercel (configs already included).</div>
+
+        <section id="dashboard" class="screen active">
+          <h1 class="page-title font-display">Dashboard</h1>
+          <p class="page-sub">Overview of group operations and finances.</p>
+          <div class="grid stats">
+            <div class="card stat"><div><div class="label">Total Members</div><div class="value">24</div></div><div class="icon"><i class="fa-solid fa-users"></i></div></div>
+            <div class="card stat"><div><div class="label">Total Slots</div><div class="value">41</div><div class="sub">UGX 410,000 / month expected</div></div><div class="icon"><i class="fa-solid fa-layer-group"></i></div></div>
+            <div class="card stat"><div><div class="label">Verified Savings (This Month)</div><div class="value">UGX 360,000</div><div class="sub">of UGX 410,000 expected</div></div><div class="icon"><i class="fa-solid fa-circle-check"></i></div></div>
+            <div class="card stat"><div><div class="label">Group Cash Balance</div><div class="value">UGX 4,850,000</div></div><div class="icon"><i class="fa-solid fa-vault"></i></div></div>
+            <div class="card stat"><div><div class="label">Total Verified Savings</div><div class="value">UGX 7,240,000</div></div><div class="icon"><i class="fa-solid fa-piggy-bank"></i></div></div>
+            <div class="card stat"><div><div class="label">Outstanding Loans</div><div class="value">UGX 1,200,000</div></div><div class="icon"><i class="fa-solid fa-hand-holding-dollar"></i></div></div>
+            <div class="card stat"><div><div class="label">Outstanding Interest</div><div class="value">UGX 240,000</div><div class="sub">10% monthly simple interest</div></div><div class="icon"><i class="fa-solid fa-percent"></i></div></div>
+            <div class="card stat"><div><div class="label">Pending Actions</div><div class="value">5</div><div class="sub">3 verifications, 2 loan requests</div></div><div class="icon"><i class="fa-solid fa-clock"></i></div></div>
+          </div>
+          <div class="grid two">
+            <div class="card panel">
+              <h2>Recent savings submissions</h2>
+              <table>
+                <thead><tr><th>Member</th><th>Month</th><th>Slot</th><th>Amount</th><th>Status</th></tr></thead>
+                <tbody>
+                  <tr><td>Grace Namuli <div class="muted mono">SG-003</div></td><td>2026-04-01</td><td>#2</td><td>UGX 10,000</td><td><span class="badge b-amber">PENDING_VERIFICATION</span></td></tr>
+                  <tr><td>Peter Okello <div class="muted mono">SG-007</div></td><td>2026-04-01</td><td>#1</td><td>UGX 10,000</td><td><span class="badge b-green">VERIFIED</span></td></tr>
+                  <tr><td>Sarah Achieng <div class="muted mono">SG-011</div></td><td>2026-04-01</td><td>#1</td><td>UGX 20,000</td><td><span class="badge b-green">VERIFIED</span></td></tr>
+                  <tr><td>John Mukasa <div class="muted mono">SG-002</div></td><td>2026-04-01</td><td>#3</td><td>UGX 5,000</td><td><span class="badge b-blue">PARTIALLY_PAID</span></td></tr>
+                </tbody>
+              </table>
+            </div>
+            <div class="card panel">
+              <h2>Operating rules</h2>
+              <table>
+                <tr><td style="width:36px"><i class="fa-solid fa-calendar" style="color:var(--brand)"></i></td><td><strong>Savings window</strong><div class="muted">15th–18th of each month</div></td></tr>
+                <tr><td><i class="fa-solid fa-coins" style="color:var(--brand)"></i></td><td><strong>Contribution</strong><div class="muted">UGX 10,000 per slot (default)</div></td></tr>
+                <tr><td><i class="fa-solid fa-percent" style="color:var(--brand)"></i></td><td><strong>Loan interest</strong><div class="muted">10% per month, simple interest</div></td></tr>
+                <tr><td><i class="fa-solid fa-shield-halved" style="color:var(--brand)"></i></td><td><strong>Verification</strong><div class="muted">Only treasurer-verified payments update balances</div></td></tr>
+              </table>
+            </div>
+          </div>
+        </section>
+
+        <section id="members" class="screen">
+          <div class="toolbar">
+            <div><h1 class="page-title font-display">Members</h1><p class="page-sub" style="margin-bottom:0">Register members, assign slots, and manage accounts.</p></div>
+            <button class="btn btn-primary"><i class="fa-solid fa-user-plus"></i>Register member</button>
+          </div>
+          <div class="card panel">
+            <table>
+              <thead><tr><th>ID</th><th>Name</th><th>Phone</th><th>Slots</th><th>Monthly</th><th>Status</th><th>Registered</th></tr></thead>
+              <tbody>
+                <tr><td class="mono">SG-001</td><td><strong>Agnes Nankya</strong><div class="muted">agnes@example.com</div></td><td>0701 000 001</td><td>2</td><td>UGX 20,000</td><td><span class="badge b-green">ACTIVE</span></td><td>2026-01-10</td></tr>
+                <tr><td class="mono">SG-002</td><td><strong>John Mukasa</strong><div class="muted">john@example.com</div></td><td>0702 000 002</td><td>3</td><td>UGX 30,000</td><td><span class="badge b-green">ACTIVE</span></td><td>2026-01-12</td></tr>
+                <tr><td class="mono">SG-003</td><td><strong>Grace Namuli</strong><div class="muted">grace@example.com</div></td><td>0703 000 003</td><td>2</td><td>UGX 20,000</td><td><span class="badge b-green">ACTIVE</span></td><td>2026-02-03</td></tr>
+                <tr><td class="mono">SG-004</td><td><strong>David Ssempa</strong><div class="muted">david@example.com</div></td><td>0704 000 004</td><td>1</td><td>UGX 10,000</td><td><span class="badge b-amber">EXIT_PENDING</span></td><td>2026-02-15</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </section>
+
+        <section id="savings" class="screen">
+          <h1 class="page-title font-display">Savings</h1>
+          <p class="page-sub">Monthly contributions per slot (window: 15th–18th). Verified payments update balances.</p>
+          <div class="card panel">
+            <table>
+              <thead><tr><th>Member</th><th>Month</th><th>Slot</th><th>Expected</th><th>Paid</th><th>Status</th><th>Reference</th><th>Action</th></tr></thead>
+              <tbody>
+                <tr><td>Grace Namuli <div class="muted mono">SG-003</div></td><td>2026-04-01</td><td>#2</td><td>UGX 10,000</td><td>UGX 10,000</td><td><span class="badge b-amber">PENDING_VERIFICATION</span></td><td class="mono">SAV-SG-003-202604-S2</td><td><span style="color:#1f7a45;font-weight:600">Verify</span> &nbsp; <span style="color:#b83d3d;font-weight:600">Reject</span></td></tr>
+                <tr><td>Peter Okello <div class="muted mono">SG-007</div></td><td>2026-04-01</td><td>#1</td><td>UGX 10,000</td><td>UGX 10,000</td><td><span class="badge b-green">VERIFIED</span></td><td class="mono">SAV-SG-007-202604-S1</td><td class="muted">-</td></tr>
+                <tr><td>John Mukasa <div class="muted mono">SG-002</div></td><td>2026-04-01</td><td>#3</td><td>UGX 10,000</td><td>UGX 5,000</td><td><span class="badge b-blue">PARTIALLY_PAID</span></td><td class="mono">SAV-SG-002-202604-S3</td><td class="muted">-</td></tr>
+                <tr><td>David Ssempa <div class="muted mono">SG-004</div></td><td>2026-03-01</td><td>#1</td><td>UGX 10,000</td><td>UGX 10,000</td><td><span class="badge b-red">REJECTED</span></td><td class="mono">SAV-SG-004-202603-S1</td><td class="muted">-</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </section>
+
+        <section id="loans" class="screen">
+          <h1 class="page-title font-display">Loans</h1>
+          <p class="page-sub">Loan applications, approvals, disbursement, and repayments. Interest: 10% per month (simple interest).</p>
+          <div class="card panel">
+            <table>
+              <thead><tr><th>Loan #</th><th>Member</th><th>Principal</th><th>Interest</th><th>Total Payable</th><th>Outstanding</th><th>Status</th><th>Action</th></tr></thead>
+              <tbody>
+                <tr><td class="mono">LN-20260401-A1B2</td><td>Sarah Achieng <div class="muted mono">SG-011</div></td><td>UGX 500,000</td><td>UGX 150,000</td><td>UGX 650,000</td><td>UGX 650,000</td><td><span class="badge b-amber">SUBMITTED</span></td><td><span style="color:#1f7a45;font-weight:600">Approve</span> &nbsp; <span style="color:#b83d3d;font-weight:600">Reject</span></td></tr>
+                <tr><td class="mono">LN-20260315-C3D4</td><td>John Mukasa <div class="muted mono">SG-002</div></td><td>UGX 300,000</td><td>UGX 90,000</td><td>UGX 390,000</td><td>UGX 390,000</td><td><span class="badge b-blue">DISBURSED</span></td><td><span style="color:var(--brand);font-weight:600">Repay</span></td></tr>
+                <tr><td class="mono">LN-20260210-E5F6</td><td>Agnes Nankya <div class="muted mono">SG-001</div></td><td>UGX 200,000</td><td>UGX 40,000</td><td>UGX 240,000</td><td>UGX 0</td><td><span class="badge b-green">COMPLETED</span></td><td class="muted">-</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </section>
+
+        <section id="notifications" class="screen">
+          <h1 class="page-title font-display">Notifications</h1>
+          <p class="page-sub">Reminders, approvals, and group updates.</p>
+          <div class="card">
+            <div style="padding:16px 20px;border-bottom:1px solid #edf2f2;background:#f7fbfb"><div style="font-weight:600">Savings window open <span class="badge b-amber" style="margin-left:8px">NEW</span></div><div class="muted" style="margin-top:4px">Savings collection is now open (15th–18th). Submit your contribution and upload payment evidence.</div><div class="muted" style="font-size:12px;margin-top:6px">Today, 08:00</div></div>
+            <div style="padding:16px 20px;border-bottom:1px solid #edf2f2"><div style="font-weight:600">Payment verified</div><div class="muted" style="margin-top:4px">Your savings payment for March (Slot #1) was verified by the treasurer.</div><div class="muted" style="font-size:12px;margin-top:6px">2 days ago</div></div>
+            <div style="padding:16px 20px"><div style="font-weight:600">Loan approved</div><div class="muted" style="margin-top:4px">Your loan application LN-20260315-C3D4 was approved. Awaiting disbursement.</div><div class="muted" style="font-size:12px;margin-top:6px">5 days ago</div></div>
+          </div>
+        </section>
+
+        <section id="admin" class="screen">
+          <h1 class="page-title font-display">Users &amp; Roles</h1>
+          <p class="page-sub">Manage system users and role assignments (Administrator only).</p>
+          <div class="card panel">
+            <table>
+              <thead><tr><th>Name</th><th>Email</th><th>Roles</th><th>Status</th></tr></thead>
+              <tbody>
+                <tr><td><strong>System Administrator</strong></td><td>admin@sgms.local</td><td>ADMINISTRATOR</td><td><span class="badge b-green">Active</span></td></tr>
+                <tr><td><strong>Jane Chairperson</strong></td><td>chairperson@sgms.local</td><td>CHAIRPERSON</td><td><span class="badge b-green">Active</span></td></tr>
+                <tr><td><strong>Tom Treasurer</strong></td><td>treasurer@sgms.local</td><td>TREASURER</td><td><span class="badge b-green">Active</span></td></tr>
+                <tr><td><strong>Mary Secretary</strong></td><td>secretary@sgms.local</td><td>SECRETARY</td><td><span class="badge b-green">Active</span></td></tr>
+              </tbody>
+            </table>
+          </div>
+        </section>
+      </div>
+    </main>
+  </div>
+
+  <script>
+    function showApp(){ document.getElementById('loginView').style.display='none'; document.getElementById('appView').style.display='flex'; }
+    function showLogin(){ document.getElementById('appView').style.display='none'; document.getElementById('loginView').style.display='flex'; }
+    function nav(name, btn){
+      document.querySelectorAll('.screen').forEach(s=>s.classList.remove('active'));
+      document.getElementById(name).classList.add('active');
+      document.querySelectorAll('.nav button').forEach(b=>b.classList.remove('active'));
+      btn.classList.add('active');
+    }
+  </script>
+</body>
+</html>
