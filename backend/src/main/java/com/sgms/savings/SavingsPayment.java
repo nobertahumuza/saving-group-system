@@ -1,4 +1,4 @@
-﻿package com.sgms.savings;
+package com.sgms.savings;
 
 import com.sgms.member.Member;
 import com.sgms.member.MemberSlot;

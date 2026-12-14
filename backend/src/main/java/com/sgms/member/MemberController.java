@@ -1,4 +1,4 @@
-﻿package com.sgms.member;
+package com.sgms.member;
 
 import com.sgms.common.ApiResponse;
 import com.sgms.common.CurrentUserService;

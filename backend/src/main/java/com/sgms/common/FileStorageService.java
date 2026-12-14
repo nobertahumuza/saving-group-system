@@ -1,4 +1,4 @@
-﻿package com.sgms.common;
+package com.sgms.common;
 
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.stereotype.Service;

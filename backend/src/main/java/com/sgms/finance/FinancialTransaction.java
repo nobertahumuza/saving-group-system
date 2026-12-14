@@ -1,4 +1,4 @@
-﻿package com.sgms.finance;
+package com.sgms.finance;
 
 import com.sgms.member.Member;
 import com.sgms.user.User;

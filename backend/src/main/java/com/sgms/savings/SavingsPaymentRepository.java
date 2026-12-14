@@ -1,4 +1,4 @@
-﻿package com.sgms.savings;
+package com.sgms.savings;
 
 import org.springframework.data.jpa.repository.JpaRepository;
 import org.springframework.data.jpa.repository.Query;

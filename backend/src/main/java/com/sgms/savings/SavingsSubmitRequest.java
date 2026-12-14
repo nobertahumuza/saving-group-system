@@ -1,4 +1,4 @@
-﻿package com.sgms.savings;
+package com.sgms.savings;
 
 import jakarta.validation.constraints.NotNull;
 import java.math.BigDecimal;

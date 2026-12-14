@@ -1,4 +1,4 @@
-﻿package com.sgms.common;
+package com.sgms.common;
 
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;

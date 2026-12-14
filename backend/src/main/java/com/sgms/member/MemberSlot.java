@@ -1,4 +1,4 @@
-﻿package com.sgms.member;
+package com.sgms.member;
 
 import jakarta.persistence.*;
 import com.fasterxml.jackson.annotation.JsonIgnoreProperties;

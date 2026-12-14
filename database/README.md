@@ -1,4 +1,4 @@
-﻿# Database
+# Database
 
 The application uses PostgreSQL with Flyway migrations located at:
 `backend/src/main/resources/db/migration/`

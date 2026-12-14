@@ -1,4 +1,4 @@
-﻿package com.sgms.common;
+package com.sgms.common;
 
 import java.time.Instant;
 

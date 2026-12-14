@@ -1,4 +1,4 @@
-﻿# Native Android App (Java)
+# Native Android App (Java)
 
 This is a lightweight native Android shell that loads the SGMS web application (which is the same system backed by the Spring Boot API).
 

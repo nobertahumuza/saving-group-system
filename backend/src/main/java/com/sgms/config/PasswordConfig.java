@@ -1,4 +1,4 @@
-﻿package com.sgms.config;
+package com.sgms.config;
 
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;

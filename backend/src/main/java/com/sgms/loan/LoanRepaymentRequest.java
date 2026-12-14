@@ -1,4 +1,4 @@
-﻿package com.sgms.loan;
+package com.sgms.loan;
 
 import jakarta.validation.constraints.DecimalMin;
 import jakarta.validation.constraints.NotNull;

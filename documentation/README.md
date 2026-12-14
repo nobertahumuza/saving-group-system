@@ -1,4 +1,4 @@
-﻿# Saving Group Management System - Documentation
+# Saving Group Management System - Documentation
 
 ## Overview
 This repository contains a full-stack Saving Group Management System:

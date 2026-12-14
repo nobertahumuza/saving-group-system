@@ -1,4 +1,4 @@
-﻿# Deployment Guide (GitHub + Render + Neon + Vercel)
+# Deployment Guide (GitHub + Render + Neon + Vercel)
 
 ## 1) PostgreSQL (Neon)
 1. Create a Neon project/database (e.g. `sgms`).

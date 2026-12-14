@@ -1,4 +1,4 @@
-﻿package com.sgms.user;
+package com.sgms.user;
 
 import com.sgms.common.ApiResponse;
 import com.sgms.common.BadRequestException;

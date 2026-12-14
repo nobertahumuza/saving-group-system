@@ -1,4 +1,4 @@
-﻿package com.sgms.security;
+package com.sgms.security;
 
 import com.sgms.member.MemberRepository;
 import com.sgms.user.UserRepository;

@@ -1,4 +1,4 @@
-﻿package com.sgms.finance;
+package com.sgms.finance;
 
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;

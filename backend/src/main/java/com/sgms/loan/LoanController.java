@@ -1,4 +1,4 @@
-﻿package com.sgms.loan;
+package com.sgms.loan;
 
 import com.sgms.common.ApiResponse;
 import com.sgms.common.CurrentUserService;

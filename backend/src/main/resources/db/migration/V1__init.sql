@@ -1,4 +1,4 @@
-﻿-- V1__init.sql : core schema for SGMS
+-- V1__init.sql : core schema for SGMS
 CREATE EXTENSION IF NOT EXISTS "pgcrypto";
 
 CREATE TABLE roles (

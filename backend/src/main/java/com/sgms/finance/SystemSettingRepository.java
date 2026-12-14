@@ -1,4 +1,4 @@
-﻿package com.sgms.finance;
+package com.sgms.finance;
 
 import org.springframework.data.jpa.repository.JpaRepository;
 import java.util.Optional;

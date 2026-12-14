@@ -1,4 +1,4 @@
-﻿package com.sgms.notification;
+package com.sgms.notification;
 
 import com.sgms.common.ApiResponse;
 import com.sgms.common.CurrentUserService;

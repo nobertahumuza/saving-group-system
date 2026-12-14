@@ -1,4 +1,4 @@
-﻿package com.sgms.report;
+package com.sgms.report;
 
 import com.sgms.common.ApiResponse;
 import com.sgms.finance.FinancialTransactionRepository;

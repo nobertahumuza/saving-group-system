@@ -1,4 +1,4 @@
-﻿package com.sgms.member;
+package com.sgms.member;
 
 import java.math.BigDecimal;
 import java.time.LocalDate;

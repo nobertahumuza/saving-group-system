@@ -1,4 +1,4 @@
-﻿package com.sgms.loan;
+package com.sgms.loan;
 
 import org.springframework.data.jpa.repository.JpaRepository;
 import java.util.List;

@@ -1,4 +1,4 @@
-﻿package com.sgms.loan;
+package com.sgms.loan;
 
 import jakarta.validation.constraints.*;
 import java.math.BigDecimal;

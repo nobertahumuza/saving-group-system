@@ -1,4 +1,4 @@
-﻿package com.sgms.savings;
+package com.sgms.savings;
 
 import com.sgms.common.ApiResponse;
 import com.sgms.common.CurrentUserService;

@@ -1,4 +1,4 @@
-﻿import React from 'react';
+import React from 'react';
 import { api, fmtMoney, fmtDate } from '../api/client';
 import { useAuth } from '../context/AuthContext';
 import { StatusBadge } from './DashboardPage';

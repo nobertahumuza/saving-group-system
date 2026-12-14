@@ -1,4 +1,4 @@
-﻿package com.sgms.app;
+package com.sgms.app;
 
 import android.annotation.SuppressLint;
 import android.os.Bundle;

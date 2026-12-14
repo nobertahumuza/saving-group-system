@@ -1,4 +1,4 @@
-﻿package com.sgms.member;
+package com.sgms.member;
 
 import jakarta.validation.constraints.*;
 import java.math.BigDecimal;

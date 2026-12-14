@@ -1,4 +1,4 @@
-﻿# Saving Group Management System
+# Saving Group Management System
 
 A production-oriented, cloud-ready Saving Group Management System for managing members, membership slots, monthly savings, loans (10% monthly interest), payment evidence, fines, transactions, notifications, and financial reports.
 

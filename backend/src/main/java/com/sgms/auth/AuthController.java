@@ -1,4 +1,4 @@
-﻿package com.sgms.auth;
+package com.sgms.auth;
 
 import com.sgms.common.ApiResponse;
 import com.sgms.member.Member;

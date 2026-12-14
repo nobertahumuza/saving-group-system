@@ -1,4 +1,4 @@
-﻿package com.sgms.loan;
+package com.sgms.loan;
 
 import java.math.BigDecimal;
 import java.time.Instant;

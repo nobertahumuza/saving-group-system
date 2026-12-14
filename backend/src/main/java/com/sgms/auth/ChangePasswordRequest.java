@@ -1,4 +1,4 @@
-﻿package com.sgms.auth;
+package com.sgms.auth;
 
 import jakarta.validation.constraints.NotBlank;
 

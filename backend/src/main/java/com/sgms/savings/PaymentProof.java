@@ -1,4 +1,4 @@
-﻿package com.sgms.savings;
+package com.sgms.savings;
 
 import com.sgms.user.User;
 import jakarta.persistence.*;

@@ -1,4 +1,4 @@
-﻿package com.sgms.config;
+package com.sgms.config;
 
 import com.sgms.user.Role;
 import com.sgms.user.RoleRepository;

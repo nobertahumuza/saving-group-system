@@ -1,4 +1,4 @@
-﻿# Maven / Java
+# Maven / Java
 backend/target/
 backend/.env
 *.log

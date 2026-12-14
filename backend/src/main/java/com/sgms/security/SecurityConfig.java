@@ -1,4 +1,4 @@
-﻿package com.sgms.security;
+package com.sgms.security;
 
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;

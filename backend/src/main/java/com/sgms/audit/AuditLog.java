@@ -1,4 +1,4 @@
-﻿package com.sgms.audit;
+package com.sgms.audit;
 
 import com.sgms.user.User;
 import jakarta.persistence.*;

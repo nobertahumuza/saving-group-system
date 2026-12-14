@@ -1,4 +1,4 @@
-﻿package com.sgms.notification;
+package com.sgms.notification;
 
 import org.springframework.data.jpa.repository.JpaRepository;
 import java.util.List;

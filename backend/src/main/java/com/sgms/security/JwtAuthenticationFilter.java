@@ -1,4 +1,4 @@
-﻿package com.sgms.security;
+package com.sgms.security;
 
 import jakarta.servlet.FilterChain;
 import jakarta.servlet.ServletException;

@@ -1,4 +1,4 @@
-﻿package com.sgms.finance;
+package com.sgms.finance;
 
 import com.sgms.common.ApiResponse;
 import com.sgms.common.CurrentUserService;

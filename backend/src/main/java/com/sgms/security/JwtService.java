@@ -1,4 +1,4 @@
-﻿package com.sgms.security;
+package com.sgms.security;
 
 import io.jsonwebtoken.Claims;
 import io.jsonwebtoken.Jwts;
