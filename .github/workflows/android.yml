@@ -8,6 +8,10 @@ on:
       - '.github/workflows/android.yml'
   workflow_dispatch:
 
+defaults:
+  run:
+    shell: bash
+
 jobs:
   build:
     runs-on: ubuntu-latest
@@ -25,13 +29,18 @@ jobs:
         with:
           gradle-version: '8.7'
 
+      - name: Set up Android SDK
+        uses: android-actions/setup-android@v3
+
       - name: Install Android SDK packages
         run: |
-          yes | sdkmanager --licenses > /dev/null || true
-          sdkmanager "platforms;android-34" "build-tools;34.0.0" "platform-tools"
+          set -euo pipefail
+          which sdkmanager
+          sdkmanager --install "platforms;android-34" "build-tools;34.0.0" "platform-tools"
 
       - name: Generate release keystore
         run: |
+          set -euo pipefail
           keytool -genkeypair -v \
             -keystore "$GITHUB_WORKSPACE/android/sgms-release.jks" \
             -alias sgms \
@@ -44,12 +53,30 @@ jobs:
           keyAlias=sgms
           keyPassword=sgmsandroid
           EOF
+          cat android/keystore.properties
 
       - name: Build release APK
-        run: gradle -p android assembleRelease --no-daemon
+        id: build
+        run: |
+          set -euo pipefail
+          gradle -p android assembleRelease --no-daemon --stacktrace 2>&1 | tee build.log
+
+      - name: Report build errors
+        if: failure()
+        run: |
+          {
+            echo "### Android build failed"
+            echo '```'
+            tail -n 120 build.log 2>/dev/null || echo "build.log not found"
+            echo '```'
+            echo "Gradle version: $(gradle --version 2>/dev/null | head -3 || echo unavailable)"
+            echo "Java: $(java -version 2>&1 | head -1)"
+            echo "ANDROID_HOME: ${ANDROID_HOME:-unset}"
+          } >> "$GITHUB_STEP_SUMMARY"
 
       - name: Package APK
         run: |
+          set -euo pipefail
           mkdir -p "$GITHUB_WORKSPACE/artifacts"
           cp android/app/build/outputs/apk/release/app-release.apk \
              "$GITHUB_WORKSPACE/artifacts/sgms-android-v1.0.apk"
@@ -66,6 +93,7 @@ jobs:
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
+          set -euo pipefail
           if gh release view android-v1 > /dev/null 2>&1; then
             gh release upload android-v1 artifacts/sgms-android-v1.0.apk --clobber
           else
