@@ -1,0 +1,17 @@
+﻿{
+  "name": "Saving Group Management System",
+  "short_name": "SGMS",
+  "description": "Manage savings, loans, members, and reports for your saving group.",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#f6f8f8",
+  "theme_color": "#185a61",
+  "icons": [
+    {
+      "src": "/icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}

@@ -1,0 +1,31 @@
+﻿# Maven / Java
+backend/target/
+backend/.env
+*.log
+*.class
+*.jar
+*.war
+
+# Node / Frontend
+frontend/node_modules/
+frontend/dist/
+frontend/.env
+frontend/.env.local
+
+# IDE
+.idea/
+.vscode/
+*.iml
+.DS_Store
+
+# Android
+android/.gradle/
+android/local.properties
+android/app/build/
+android/build/
+*.keystore
+*.jks
+
+# Uploads / secrets
+uploads/
+**/application-local.yml

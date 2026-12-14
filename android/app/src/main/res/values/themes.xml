@@ -1,0 +1,5 @@
+﻿<resources>
+    <style name="Theme.SGMS" parent="Theme.Material3.DayNight.NoActionBar">
+        <item name="android:statusBarColor">#185A61</item>
+    </style>
+</resources>
