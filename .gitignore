@@ -40,4 +40,4 @@ backend/data/
 # Android signing secrets
 *.jks
 *.keystore
-android/keystore.properties
+keystore.properties

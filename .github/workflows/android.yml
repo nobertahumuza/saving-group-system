@@ -56,13 +56,13 @@ jobs:
             -keyalg RSA -keysize 2048 -validity 10000 \
             -storepass sgmsandroid -keypass sgmsandroid \
             -dname "CN=SGMS, OU=SGMS, O=SGMS, L=Kampala, C=UG"
-          cat > android/keystore.properties <<EOF
+          cat > android/app/keystore.properties <<EOF
           storeFile=../sgms-release.jks
           storePassword=sgmsandroid
           keyAlias=sgms
           keyPassword=sgmsandroid
           EOF
-          cat android/keystore.properties
+          cat android/app/keystore.properties
 
       - name: Build release APK
         id: build
@@ -90,10 +90,17 @@ jobs:
 
       - name: Package APK
         run: |
-          set -euo pipefail
+          set -uo pipefail
+          echo "APK outputs:"
+          find android/app/build/outputs -name "*.apk" -print 2>/dev/null || echo "none"
+          APK=$(find android/app/build/outputs -name "*.apk" 2>/dev/null | head -n 1)
+          if [ -z "$APK" ]; then
+            echo "::error::No APK found under android/app/build/outputs"
+            find android/app/build/outputs -print 2>/dev/null || true
+            exit 1
+          fi
           mkdir -p "$GITHUB_WORKSPACE/artifacts"
-          cp android/app/build/outputs/apk/release/app-release.apk \
-             "$GITHUB_WORKSPACE/artifacts/sgms-android-v1.0.apk"
+          cp "$APK" "$GITHUB_WORKSPACE/artifacts/sgms-android-v1.0.apk"
           ls -lh "$GITHUB_WORKSPACE/artifacts"
 
       - name: Upload APK artifact
