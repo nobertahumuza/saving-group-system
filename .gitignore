@@ -33,3 +33,6 @@ uploads/
 # Local tools
 .tools/
 backend/data/
+
+# Local Netlify folder
+.netlify
