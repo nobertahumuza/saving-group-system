@@ -29,14 +29,23 @@ jobs:
         with:
           gradle-version: '8.7'
 
-      - name: Set up Android SDK
-        uses: android-actions/setup-android@v3
-
-      - name: Install Android SDK packages
+      - name: Prepare Android SDK
         run: |
-          set -euo pipefail
-          which sdkmanager
-          sdkmanager --install "platforms;android-34" "build-tools;34.0.0" "platform-tools"
+          set -uo pipefail
+          export ANDROID_HOME="${ANDROID_HOME:-/usr/local/lib/android/sdk}"
+          export ANDROID_SDK_ROOT="$ANDROID_HOME"
+          export PATH="$ANDROID_HOME/cmdline-tools/latest/bin:$ANDROID_HOME/platform-tools:$PATH"
+          echo "ANDROID_HOME=$ANDROID_HOME"
+          ls "$ANDROID_HOME" 2>/dev/null || echo "no SDK dir"
+          if command -v sdkmanager > /dev/null 2>&1; then
+            echo "sdkmanager: $(which sdkmanager)"
+            yes | sdkmanager --licenses > /dev/null 2>&1 || true
+            sdkmanager --install "platforms;android-34" "build-tools;34.0.0" "platform-tools" || true
+          else
+            echo "sdkmanager not on PATH - using preinstalled SDK only"
+          fi
+          echo "platforms: $(ls "$ANDROID_HOME/platforms" 2>/dev/null | tr '\n' ' ')"
+          echo "build-tools: $(ls "$ANDROID_HOME/build-tools" 2>/dev/null | tr '\n' ' ')"
 
       - name: Generate release keystore
         run: |
@@ -67,12 +76,17 @@ jobs:
           {
             echo "### Android build failed"
             echo '```'
-            tail -n 120 build.log 2>/dev/null || echo "build.log not found"
+            tail -n 120 build.log 2>/dev/null || echo "build.log not found (failure happened before the build step)"
             echo '```'
-            echo "Gradle version: $(gradle --version 2>/dev/null | head -3 || echo unavailable)"
             echo "Java: $(java -version 2>&1 | head -1)"
             echo "ANDROID_HOME: ${ANDROID_HOME:-unset}"
           } >> "$GITHUB_STEP_SUMMARY"
+          if [ -f build.log ]; then
+            TAIL=$(tail -n 25 build.log | tr '\n' '|' | sed 's/|/\\n/g')
+            echo "::error::Android build failed: $TAIL"
+          else
+            echo "::error::Android build failed before the Gradle build step (see step list)"
+          fi
 
       - name: Package APK
         run: |
